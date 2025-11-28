@@ -1,0 +1,45 @@
+<single-spa-router>
+  <!--
+
+    This is the single-spa Layout Definition for your microfrontends.
+    See https://single-spa.js.org/docs/layout-definition/ for more information.
+
+  -->
+
+  <header>
+    <h1><a href="/">TTC Shell</a></h1>
+    <div class="user-info">
+      <span class="user-name">Stoyan Stoyanov</span>
+      <div class="user-avatar">SS</div>
+    </div>
+  </header>
+
+  <div class="layout-container">
+    <aside class="sidebar">
+      <nav>
+        <a href="/dashboards">Dashboard</a>
+        <a href="/alerts">Alerts</a>
+        <a href="/support">Support</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <route default>
+        <div class="placeholder-content">
+          <h2>Welcome to TTC</h2>
+          <p>Select an app from the sidebar to get started.</p>
+        </div>
+      </route>
+      <route path="dashboards">
+        <application name="@TTC/dashboards"></application>
+      </route>
+      <route path="alerts">
+        <application name="@TTC/alerts"></application>
+      </route>
+      <route path="support">
+        <div id="support-container"></div>
+        <application name="@TTC/support"></application>
+      </route>
+    </main>
+  </div>
+</single-spa-router>
